@@ -1,0 +1,52 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mixed-pdf-extraction-eval"
+version = "0.1.0"
+description = "Reproducible eval rig for PDF-extraction architectures: end-to-end VLMs vs hybrid (layout-aware OCR + Pro recipe + per-fund classifier), scored against hand-curated ground truth on a Vermont municipal-budget PDF."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [{ name = "Matt Rkiouak" }]
+
+dependencies = [
+    # GCP — Vertex AI (Gemini), Document AI, GCS, Secret Manager
+    "google-cloud-aiplatform>=1.110,<2.0",
+    "google-cloud-documentai>=3.10,<4.0",
+    "google-cloud-storage>=2.18,<4.0",
+    "google-cloud-secret-manager>=2.24,<3.0",
+
+    # LLM API SDKs
+    "anthropic>=0.95,<1.0",
+    "openai>=2.0,<3.0",
+
+    # PDF + parsing
+    "pymupdf>=1.27,<2.0",
+    "pypdf>=6.0,<7.0",
+    "requests>=2.32,<3.0",
+
+    # Data shapes + config
+    "pydantic>=2.10,<3.0",
+    "pyyaml>=6.0,<7.0",
+    "python-dotenv>=1.0,<2.0",
+]
+
+[project.optional-dependencies]
+# Self-hosted decoupled VLM runners — require a GPU VM running vLLM.
+# See README "Optional: self-hosted VLM runners".
+vlm = [
+    "vllm>=0.6,<1.0",
+    "torch>=2.4",
+    "transformers>=4.45",
+]
+
+[project.scripts]
+run-eval = "eval.run_eval:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-dir]
+"" = "src"

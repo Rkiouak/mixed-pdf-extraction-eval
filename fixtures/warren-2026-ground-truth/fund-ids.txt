@@ -1,0 +1,40 @@
+# Valid Warren fund_id slugs for `line-items.csv` and `printed-totals.csv`.
+# DO NOT EDIT. If the source PDF has a fund not in this list, add the
+# obvious slug to the CSV and note it in the README.
+
+administrative_selectboard
+town_administrator
+town_clerk
+treasurer
+office_assistant
+human_resources
+listers
+short_term_rental_administrator
+delinquent_tax_collector
+zoning_drb_administrator_e911
+planning_commission
+mad_river_valley_planning_district
+conservation_commission
+postage
+computer
+photocopying_machine
+office_supplies
+telephone_fax
+fire_department
+sewer_operations_maintenance
+law_enforcement
+constable
+emergency_management
+library
+recreation
+building_maintenance
+cemetery_grounds_maintenance
+highway
+other_expenditures
+insurance_and_taxes
+special_appropriations
+capital_budget
+
+# Document-level rollup sentinels (only used in printed-totals.csv):
+__doc_total__
+__doc_net__

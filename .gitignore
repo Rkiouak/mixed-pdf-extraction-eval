@@ -1,0 +1,36 @@
+# Secrets / local config
+.env
+.env.local
+*.pem
+service-account-key.json
+adobe-pdf-extract-credentials.json
+
+# Python build / cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Virtual envs
+.venv/
+venv/
+env/
+
+# Eval scratch
+tmp/
+/tmp/pdf-eval/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+.DS_Store
+
+# OS
+Thumbs.db
